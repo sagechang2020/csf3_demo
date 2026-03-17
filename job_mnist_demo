@@ -1,0 +1,18 @@
+#!/bin/bash --login
+#SBATCH -p gpuL
+#SBATCH -G=1
+#SBATCH -t 1-0
+#SBATCH -n 1
+
+# purging env
+module purge
+module load libs/cuda   # Load the latest version of CUDA
+deviceQuery             # Report GPU status details
+echo "Job is using $SLURM_GPUS GPU(s) with ID(s) $CUDA_VISIBLE_DEVICES and $SLURM_NTASKS CPU core(s)"
+module load apps/binapps/anaconda3/2019.07  # Python 3.7.3
+
+source activate csf3_demo_env
+
+python train_mnist.py
+
+source deactivate
